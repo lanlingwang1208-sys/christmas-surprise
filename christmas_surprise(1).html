@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071326">
+<title>A Little Christmas Wish ✨</title>
+<style>
+:root{--gold:#f7df9b;--cream:#fff8e8;--night:#061326;--pink:#f4b9d0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 15%,#203c62 0,#101f3a 38%,#050d1d 100%);overflow-x:hidden}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff8d8;opacity:.7;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:.18;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}
+.snow{position:absolute;top:-15px;color:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(35px) rotate(360deg)}}
+main{position:relative;z-index:1;width:min(900px,92%);margin:auto;text-align:center;padding:30px 0 70px}
+.topline{letter-spacing:5px;text-transform:uppercase;font:11px Arial,sans-serif;color:#d7c89f;margin:25px 0 12px}
+h1{font-size:clamp(40px,9vw,78px);font-weight:400;line-height:1.04;margin:10px 0;color:#fff3cf;text-shadow:0 0 22px #f5d99566,0 0 55px #9bc5ff55}
+.subtitle{font:14px Arial,sans-serif;letter-spacing:2px;color:#c9d5e8}
+.tree-wrap{position:relative;width:240px;height:290px;margin:24px auto 12px;filter:drop-shadow(0 0 22px #f6d78a33)}
+.tree{position:absolute;inset:0}
+.tree .tier{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #1c684f;filter:drop-shadow(0 4px 3px #020b12)}
+.tree .t1{top:8px;--w:48px;--h:76px}.tree .t2{top:55px;--w:72px;--h:92px;border-bottom-color:#185b47}.tree .t3{top:112px;--w:99px;--h:105px;border-bottom-color:#124b3e}
+.trunk{position:absolute;bottom:0;left:109px;width:22px;height:48px;background:#704b37;border-radius:3px}
+.glow{position:absolute;inset:30px 35px 10px;border-radius:50%;background:#e8c97922;filter:blur(25px)}
+.lights{position:absolute;inset:18px 40px 50px}
+.bulb{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffe9a6;box-shadow:0 0 12px 4px #ffe7a866;animation:bulb 1.8s infinite alternate}
+.bulb:nth-child(3n){background:#f3b9d0;box-shadow:0 0 12px 4px #f3b9d066;animation-delay:.5s}
+.bulb:nth-child(4n){background:#a9d7ff;box-shadow:0 0 12px 4px #a9d7ff66;animation-delay:1s}
+@keyframes bulb{to{opacity:.35;transform:scale(.75)}}
+.star-top{position:absolute;top:-4px;left:111px;color:#ffe8a2;font-size:30px;text-shadow:0 0 18px #ffe8a2;animation:twinkle 2s infinite}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:25px 0}
+button{border:1px solid #e8d39b88;background:#ffffff0c;color:#fff4d6;padding:12px 18px;border-radius:30px;font:13px Arial,sans-serif;letter-spacing:.5px;cursor:pointer;backdrop-filter:blur(8px);transition:.25s}
+button:hover{background:#f7df9b22;transform:translateY(-2px);box-shadow:0 5px 22px #e9cf8c22}
+button.primary{background:linear-gradient(120deg,#d9bd7b,#f4dfaa);color:#17223a;border:0}
+.panel{margin:28px auto;padding:25px 22px;max-width:610px;border:1px solid #e9d49a55;border-radius:22px;background:linear-gradient(135deg,#ffffff0d,#ffffff04);box-shadow:0 15px 50px #0003;backdrop-filter:blur(8px)}
+.panel h2{font-weight:400;color:#f8dfaa;font-size:25px;margin:0 0 10px}
+.panel p{font:14px/1.9 Arial,sans-serif;color:#e2e8f3;margin:8px 0}
+.gift{font-size:62px;cursor:pointer;display:inline-block;filter:drop-shadow(0 0 18px #f7d98c66);transition:.3s}
+.gift:hover{transform:scale(1.12) rotate(-5deg)}
+.hidden{display:none!important}
+.message{font-size:clamp(18px,4vw,24px);line-height:1.8;color:#fff0cf}
+.letter{font:15px/2 Arial,sans-serif;color:#e8e6e2;white-space:pre-line}
+.divider{color:#cbb77d;letter-spacing:8px;margin:15px}
+footer{font:11px Arial,sans-serif;letter-spacing:2px;color:#9eacc2;margin-top:45px}
+#musicState{font:11px Arial,sans-serif;color:#bdc9dc}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172642;border:1px solid #e8d39b66;border-radius:24px;padding:10px 16px;font:12px Arial,sans-serif;opacity:0;transition:.3s;z-index:5;white-space:nowrap}
+#toast.show{opacity:1}
+@media(max-width:500px){main{padding-top:12px}.panel{padding:21px 16px}.tree-wrap{transform:scale(.92);margin:10px auto}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<main>
+  <div class="topline">A small wish, just for you</div>
+  <h1>Merry<br>Christmas</h1>
+  <div class="subtitle">✦ MAY YOUR DAYS BE FILLED WITH LITTLE MAGIC ✦</div>
+
+  <div class="tree-wrap" aria-label="发光的圣诞树">
+    <div class="glow"></div>
+    <div class="tree">
+      <div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div>
+      <div class="trunk"></div><div class="star-top">✦</div>
+      <div class="lights" id="lights"></div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="lightBtn">✨ 点亮圣诞树</button>
+    <button id="musicBtn">♫ 播放圣诞旋律</button>
+  </div>
+  <div id="musicState">音乐需要点击按钮后才会开始（手机浏览器限制）</div>
+
+  <section class="panel">
+    <h2>A little surprise for you</h2>
+    <p>这个小小的礼物，想亲手交到你手上。</p>
+    <div class="gift" id="gift" role="button" tabindex="0" aria-label="打开礼物">🎁</div>
+    <p>轻轻点一下礼物盒</p>
+    <div id="giftMessage" class="hidden">
+      <div class="divider">✧ ✧ ✧</div>
+      <div class="message">愿这个冬天的温柔，<br>都刚好落在你的身边。</div>
+      <p class="letter">愿你有温暖的拥抱、闪闪发光的日子，<br>也有勇气期待每一个崭新的明天。<br><br>圣诞快乐！愿你一直被美好包围。 ❤️</p>
+      <div class="divider">✧ ✧ ✧</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Make a little wish</h2>
+    <p>想象一个愿望，按下按钮，让星星替你收藏。</p>
+    <button id="wishBtn">🌟 收藏我的愿望</button>
+    <p id="wishResult" class="hidden">愿你心里的小小愿望，都能在未来某一天闪闪发光。</p>
+  </section>
+
+  <div class="actions">
+    <button id="againBtn">↻ 再看一次惊喜</button>
+    <button id="shareBtn">↗ 分享这份祝福</button>
+  </div>
+  <footer>MADE WITH A LITTLE MAGIC · CHRISTMAS 2026</footer>
+</main>
+<div id="toast"></div>
+<script>
+const sky=document.getElementById('sky');
+for(let i=0;i<95;i++){
+  const s=document.createElement('i');s.className='star';
+  s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=Math.random()*4+'s';s.style.animationDuration=(2+Math.random()*4)+'s';sky.appendChild(s);
+}
+for(let i=0;i<38;i++){
+  const s=document.createElement('span');s.className='snow';s.textContent=Math.random()>.5?'✦':'•';
+  s.style.left=Math.random()*100+'%';s.style.fontSize=(7+Math.random()*10)+'px';
+  s.style.animationDuration=(8+Math.random()*13)+'s';s.style.animationDelay=(-Math.random()*18)+'s';sky.appendChild(s);
+}
+const lights=document.getElementById('lights');
+for(let i=0;i<15;i++){
+  const b=document.createElement('i');b.className='bulb';
+  b.style.left=(18+Math.random()*64)+'%';b.style.top=(8+Math.random()*78)+'%';lights.appendChild(b);
+}
+let bright=false;
+document.getElementById('lightBtn').addEventListener('click',()=>{
+  bright=!bright;document.querySelector('.tree-wrap').style.filter=bright?'drop-shadow(0 0 35px #ffe6a0)':'drop-shadow(0 0 22px #f6d78a33)';
+  document.getElementById('lightBtn').textContent=bright?'✨ 圣诞树已点亮':'✨ 点亮圣诞树';
+});
+const gift=document.getElementById('gift'),giftMessage=document.getElementById('giftMessage');
+function openGift(){gift.classList.add('hidden');giftMessage.classList.remove('hidden');confetti();}
+gift.addEventListener('click',openGift);gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift();}});
+document.getElementById('wishBtn').addEventListener('click',()=>{
+  document.getElementById('wishResult').classList.remove('hidden');
+  document.getElementById('wishBtn').textContent='⭐ 愿望已被星星收藏';
+});
+document.getElementById('againBtn').addEventListener('click',()=>{
+  gift.classList.remove('hidden');giftMessage.classList.add('hidden');
+  document.getElementById('wishResult').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400)}
+document.getElementById('shareBtn').addEventListener('click',async()=>{
+  const data={title:'Merry Christmas ✨',text:'送你一份小小的圣诞惊喜 🎄',url:location.href};
+  try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);toast('网页链接已复制，可以发送给朋友了');}else toast('请复制浏览器地址栏中的网址分享');}
+  catch(e){if(e.name!=='AbortError')toast('请复制浏览器地址栏中的网址分享');}
+});
+function confetti(){
+  for(let i=0;i<28;i++){const p=document.createElement('span');p.textContent=['✦','❄','✧','♥'][i%4];
+    p.style.cssText=`position:fixed;z-index:4;left:${35+Math.random()*30}%;top:45%;font-size:${12+Math.random()*18}px;color:${['#f7df9b','#f4b9d0','#b9ddff'][i%3]};pointer-events:none;transition:transform 1.5s ease,opacity 1.5s ease`;
+    document.body.appendChild(p);requestAnimationFrame(()=>{p.style.transform=`translate(${(Math.random()-.5)*380}px,${(Math.random()-.5)*520}px) rotate(${Math.random()*360}deg)`;p.style.opacity='0';});setTimeout(()=>p.remove(),1600);
+  }
+}
+// Original, synthesized gentle bell-like melody. Browsers require a user tap before audio.
+let audioCtx=null,playing=false,sequenceTimer=null,oscillators=[];
+function playNote(freq,start,duration,volume=.035){
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(0,start);
+  gain.gain.linearRampToValueAtTime(volume,start+.025);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+  osc.connect(gain);gain.connect(audioCtx.destination);osc.start(start);osc.stop(start+duration+.03);
+  oscillators.push(osc);
+}
+const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,587.33,659.25,523.25,392,523.25,659.25,587.33];
+function startMusic(){
+  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  audioCtx.resume();playing=true;let n=0;
+  function tick(){if(!playing)return;const now=audioCtx.currentTime;playNote(melody[n%melody.length],now,.55,.025);if(n%4===0)playNote(melody[n%melody.length]/2,now,.8,.012);n++;sequenceTimer=setTimeout(tick,430);}
+  tick();document.getElementById('musicBtn').textContent='Ⅱ 暂停音乐';document.getElementById('musicState').textContent='♪ 正在播放原创轻柔铃声音阶';
+}
+function stopMusic(){playing=false;clearTimeout(sequenceTimer);oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[];document.getElementById('musicBtn').textContent='♫ 播放圣诞旋律';document.getElementById('musicState').textContent='音乐已暂停';}
+document.getElementById('musicBtn').addEventListener('click',()=>{if(playing)stopMusic();else startMusic();});
+</script>
+</body>
+</html>
